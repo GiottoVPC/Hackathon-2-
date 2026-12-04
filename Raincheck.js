@@ -16,6 +16,25 @@ const reasons = [
   ["Rogue rental scooter", "return a rogue rental scooter"],
   ["Missing spare key", "track down a missing spare key"]
 ];
+const reasonDescriptors = [
+  "misdelivered", "borrowed", "misplaced", "mysterious", "slightly damp",
+  "overenthusiastic", "unclaimed", "wobbly", "sentimental", "glitter-covered",
+  "sleepy", "time-sensitive", "musical", "wayward", "disputed", "fragile",
+  "confused", "fussy", "lonely", "overdue"
+];
+const reasonObjects = [
+  "accordion", "alarm clock", "apron", "aquarium", "birdhouse", "blueberry pie",
+  "board game", "book cart", "bottle cap", "bicycle bell", "cactus",
+  "ceramic goose", "chess set", "coat rack", "compass", "cookie tin", "desk fan",
+  "dollhouse", "drum kit", "envelope", "garden gnome", "hammock", "hourglass",
+  "kettle", "lantern", "mailbox", "marble", "miniature train", "muffin tray",
+  "old map", "parasol", "pocket watch", "quilt", "rubber duck", "snow globe"
+];
+const titleCase = (value) => value.replace(/\b\w/g, (letter) => letter.toUpperCase());
+reasons.push(...reasonDescriptors.flatMap((descriptor) => reasonObjects.map((object) => [
+  `The ${titleCase(`${descriptor} ${object}`)}`,
+  `check on my ${descriptor} ${object}`
+])));
 const places = [
   "Moonbeam Parcel Depot", "Velvet Turnip Pavilion", "Widdershins Station",
   "North Pickle Junction", "Silver Kettle Arcade", "Cloudberry Exchange",
@@ -48,7 +67,10 @@ function render(animate = false) {
   const [reasonIndex, placeIndex, deadlineIndex] = selection;
   const [reasonLabel, reason] = reasons[reasonIndex];
   const place = places[placeIndex];
-  const [deadlineLabel, deadline] = deadlines[deadlineIndex];
+  const customTime = byId("custom-time").value;
+  const [deadlineLabel, deadline] = customTime
+    ? formatCustomDeadline(customTime)
+    : deadlines[deadlineIndex];
   const highlight = (value) => {
     const span = document.createElement("span");
     span.textContent = value;
@@ -71,17 +93,41 @@ function render(animate = false) {
   }
 }
 
+function formatCustomDeadline(time) {
+  const [hour, minute] = time.split(":").map(Number);
+  const displayHour = hour % 12 || 12;
+  const period = hour < 12 ? "a.m." : "p.m.";
+  const formattedTime = `${displayHour}:${String(minute).padStart(2, "0")} ${period}`;
+  return [`By ${formattedTime}`, `by ${formattedTime}`];
+}
+
 function generate() {
   const poolSizes = [reasons.length, places.length, deadlines.length];
-  let next;
-  do {
-    next = poolSizes.map((size) => Math.floor(Math.random() * size));
-  } while (next.every((value, index) => value === selection[index]));
-  selection = next;
+  const held = [...document.querySelectorAll(".hold")].map((button) => button.getAttribute("aria-pressed") === "true");
+  if (held.every(Boolean)) {
+    byId("status").textContent = "All three pieces are held. Unhold at least one to generate a new excuse.";
+    return;
+  }
+  selection = selection.map((current, index) => {
+    if (held[index]) return current;
+    const size = poolSizes[index];
+    const next = Math.floor(Math.random() * (size - 1));
+    return next >= current ? next + 1 : next;
+  });
   render(true);
 }
 
 byId("generate").addEventListener("click", generate);
+byId("custom-time").addEventListener("input", () => render());
+document.querySelectorAll(".hold").forEach((button) => {
+  button.addEventListener("click", () => {
+    const isHeld = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(isHeld));
+    button.textContent = isHeld ? "Held" : "Hold";
+    button.setAttribute("aria-label", `${isHeld ? "Release" : "Hold"} ${button.dataset.piece}`);
+    byId("status").textContent = "";
+  });
+});
 byId("help").addEventListener("click", () => helpDialog.showModal());
 byId("copy").addEventListener("click", async () => {
   const textToCopy = message;

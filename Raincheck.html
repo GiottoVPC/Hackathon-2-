@@ -12,7 +12,7 @@
   <div class="intro">
     <p class="eyebrow">Excuse generator</p>
     <h1>Make a quick <em>exit.</em></h1>
-    <p class="subtitle">A random reason, a fictional location, and a pressing deadline. All in one excuse.</p>
+    <p class="subtitle">Mix hundreds of reasons with fictional locations and deadlines for over 100,000 possible excuses.</p>
   </div>
 
   <section class="ticket" aria-labelledby="ticket-label">
@@ -22,11 +22,24 @@
       <div class="stamp" aria-hidden="true"><i class="umbrella"></i><i class="spark"></i></div>
     </div>
     <dl class="parts">
-      <div class="part"><dt><i class="spark" aria-hidden="true"></i> Reason</dt><dd id="reason"></dd></div>
-      <div class="part"><dt><i class="pin" aria-hidden="true"></i> Fictional location</dt><dd id="location"></dd></div>
-      <div class="part"><dt><i class="clock" aria-hidden="true"></i> Time constraint</dt><dd id="deadline"></dd></div>
+      <div class="part">
+        <dt class="part-heading"><i class="spark" aria-hidden="true"></i> Reason<button class="hold" type="button" data-piece="reason" aria-label="Hold reason" aria-pressed="false">Hold</button></dt>
+        <dd id="reason"></dd>
+      </div>
+      <div class="part">
+        <dt class="part-heading"><i class="pin" aria-hidden="true"></i> Fictional location<button class="hold" type="button" data-piece="fictional location" aria-label="Hold fictional location" aria-pressed="false">Hold</button></dt>
+        <dd id="location"></dd>
+      </div>
+      <div class="part">
+        <dt class="part-heading"><i class="clock" aria-hidden="true"></i> Time constraint<button class="hold" type="button" data-piece="time constraint" aria-label="Hold time constraint" aria-pressed="false">Hold</button></dt>
+        <dd id="deadline"></dd>
+      </div>
     </dl>
   </section>
+  <div class="custom-time">
+    <label for="custom-time">Set your own deadline time <span id="custom-time-hint">Leave blank for a generated deadline.</span></label>
+    <input id="custom-time" type="time" aria-describedby="custom-time-hint">
+  </div>
   <div class="actions">
     <button class="action generate" id="generate" type="button"><i class="dice" aria-hidden="true"></i> Generate excuse</button>
     <button class="action copy" id="copy" type="button"><i class="duplicate" aria-hidden="true"></i><span id="copy-label">Copy excuse</span></button>
@@ -36,7 +49,7 @@
 </main>
 <dialog id="help-dialog" aria-labelledby="help-title">
   <h2 id="help-title">How it works</h2>
-  <p>Generate an excuse to draw a random reason, a made-up place, and a deadline. Copy it when you find one you like.</p>
+  <p>Generate an excuse to draw a random reason, a made-up place, and a deadline. Hold onto any pieces you like, then generate again to replace the others. Set your own time or leave it blank for a generated one. Copy it when you find one you like.</p>
   <form method="dialog"><button class="action copy">Got it</button></form>
 </dialog>
 <dialog id="copy-dialog" aria-labelledby="copy-title">
