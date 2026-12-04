@@ -1,48 +1,52 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raincheck · Excuse Generator</title>
-<link rel="stylesheet" href="Raincheck.css">
-<header class="topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="umbrella"></i></span> Raincheck</div>
-  <button class="help" id="help" type="button"><span class="help-icon" aria-hidden="true">?</span> How it works</button>
-</header>
-<main>
-  <div class="intro">
-    <p class="eyebrow">Excuse generator</p>
-    <h1>Make a quick <em>exit.</em></h1>
-    <p class="subtitle">A random reason, a fictional location, and a pressing deadline. All in one excuse.</p>
-  </div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raincheck · Excuse Generator</title>
+    <link rel="stylesheet" href="Raincheck.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="umbrella"></i></span> Raincheck</div>
+      <button class="help" id="help" type="button"><span class="help-icon" aria-hidden="true">?</span> How it works</button>
+    </header>
+    <main>
+      <div class="intro">
+        <p class="eyebrow">Excuse generator</p>
+        <h1>Make a quick <em>exit.</em></h1>
+        <p class="subtitle">A random reason, a fictional location, and a pressing deadline. All in one excuse.</p>
+      </div>
 
-  <section class="ticket" aria-labelledby="ticket-label">
-    <div class="ticket-body">
-      <h2 class="ticket-label" id="ticket-label"><i class="spark" aria-hidden="true"></i> Your excuse</h2>
-      <blockquote id="excuse" aria-live="polite" aria-atomic="true"></blockquote>
-      <div class="stamp" aria-hidden="true"><i class="umbrella"></i><i class="spark"></i></div>
-    </div>
-    <dl class="parts">
-      <div class="part"><dt><i class="spark" aria-hidden="true"></i> Reason</dt><dd id="reason"></dd></div>
-      <div class="part"><dt><i class="pin" aria-hidden="true"></i> Fictional location</dt><dd id="location"></dd></div>
-      <div class="part"><dt><i class="clock" aria-hidden="true"></i> Time constraint</dt><dd id="deadline"></dd></div>
-    </dl>
-  </section>
-  <div class="actions">
-    <button class="action generate" id="generate" type="button"><i class="dice" aria-hidden="true"></i> Generate excuse</button>
-    <button class="action copy" id="copy" type="button"><i class="duplicate" aria-hidden="true"></i><span id="copy-label">Copy excuse</span></button>
-  </div>
-  <p class="shortcut">Press <kbd>Space</kbd> to generate another.</p>
-  <p class="sr-only" id="status" role="status"></p>
-</main>
-<dialog id="help-dialog" aria-labelledby="help-title">
-  <h2 id="help-title">How it works</h2>
-  <p>Generate an excuse to draw a random reason, a made-up place, and a deadline. Copy it when you find one you like.</p>
-  <form method="dialog"><button class="action copy">Got it</button></form>
-</dialog>
-<dialog id="copy-dialog" aria-labelledby="copy-title">
-  <h2 id="copy-title">Copy your excuse</h2>
-  <textarea id="manual-copy" readonly aria-label="Excuse text"></textarea>
-  <form method="dialog"><button class="action copy">Done</button></form>
-</dialog>
-<script src="Raincheck.js"></script>
+      <section class="ticket" aria-labelledby="ticket-label">
+        <div class="ticket-body">
+          <h2 class="ticket-label" id="ticket-label"><i class="spark" aria-hidden="true"></i> Your excuse</h2>
+          <blockquote id="excuse" aria-live="polite" aria-atomic="true"></blockquote>
+          <div class="stamp" aria-hidden="true"><i class="umbrella"></i><i class="spark"></i></div>
+        </div>
+        <dl class="parts">
+          <div class="part"><dt><i class="spark" aria-hidden="true"></i> Reason</dt><dd id="reason"></dd></div>
+          <div class="part"><dt><i class="pin" aria-hidden="true"></i> Fictional location</dt><dd id="location"></dd></div>
+          <div class="part"><dt><i class="clock" aria-hidden="true"></i> Time constraint</dt><dd id="deadline"></dd></div>
+        </dl>
+      </section>
+      <div class="actions">
+        <button class="action generate" id="generate" type="button"><i class="dice" aria-hidden="true"></i> Generate excuse</button>
+        <button class="action copy" id="copy" type="button"><i class="duplicate" aria-hidden="true"></i><span id="copy-label">Copy excuse</span></button>
+      </div>
+      <p class="shortcut">Press <kbd>Space</kbd> to generate another.</p>
+      <p class="sr-only" id="status" role="status"></p>
+    </main>
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">How it works</h2>
+      <p>Generate an excuse to draw a random reason, a made-up place, and a deadline. Copy it when you find one you like.</p>
+      <form method="dialog"><button class="action copy">Got it</button></form>
+    </dialog>
+    <dialog id="copy-dialog" aria-labelledby="copy-title">
+      <h2 id="copy-title">Copy your excuse</h2>
+      <textarea id="manual-copy" readonly aria-label="Excuse text"></textarea>
+      <form method="dialog"><button class="action copy">Done</button></form>
+    </dialog>
+    <script src="Raincheck.js"></script>
+  </body>
 </html>
