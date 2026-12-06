@@ -1,4 +1,5 @@
-Raincheck 
+# Raincheck 
+
 Raincheck is a browser-based excuse generator created as a group web-development project. The application combines randomized reasons, fictional locations, and time constraints to create humorous excuses users can generate, customize, hold, and copy.
 Project Overview
 The goal of Raincheck is to create a simple, interactive, and visually engaging web application using only front-end technologies. The project demonstrates how HTML, CSS, and JavaScript can work together to create a functional user experience without requiring a database, framework, or server-side code.
@@ -12,7 +13,7 @@ Member 4	Developed the JavaScript functionality, including random generation, ho
 All members	Tested the application, reviewed the design, fixed issues, and prepared the final submission.
 
 
-Main Features
+# Main Features
 - Generates a new humorous excuse with one click
 - Combines randomized reasons, fictional locations, and deadlines
 - Allows users to hold individual excuse parts while generating the others
